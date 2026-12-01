@@ -1,4 +1,4 @@
-# Automated Testing of E-Commerce Web Application
+# Automated Testing of SauceDemo E-Commerce Application
 
 ## Project Overview
 
@@ -6,50 +6,37 @@ This project automates the testing of the SauceDemo E-Commerce web application u
 
 ### Application Under Test
 
-🔗 https://www.saucedemo.com/
+https://www.saucedemo.com/
 
-The primary objective of this project is to validate critical functionalities of the application, including:
+The objective of this automation framework is to validate critical functionalities of the SauceDemo application, including:
 
-- User Authentication
-- Product Browsing
+- User Login
+- Invalid Login Validation
+- Logout Functionality
 - Product Selection
-- Cart Management
+- Add Products to Cart
+- Cart Validation
+- Remove Products from Cart
 - Checkout Process
 - Product Sorting
-- Reset App State Functionality
-- Order Confirmation Validation
+- Reset App State
+- Screenshot and Reporting
 
-The framework is designed to provide reliable regression testing through structured, reusable, and maintainable automation scripts.
+The framework follows industry-standard automation practices and can be used for regression testing of web applications.
 
 ---
 
 # Objectives
 
-The automation framework aims to:
+The framework is designed to:
 
-- Automate end-to-end user workflows.
-- Validate functional and UI behavior.
-- Verify product data accuracy.
-- Simulate real user interactions.
-- Generate execution reports automatically.
-- Improve test coverage and reduce manual effort.
-
----
-
-# Scope
-
-The automation framework covers:
-
-- Login validation using valid and invalid credentials
-- Logout functionality
-- Product catalog validation
-- Product selection and data extraction
-- Cart functionality validation
-- Cart item verification
-- Complete checkout workflow
-- Product sorting validation
-- Reset application state validation
-- Screenshot capture and reporting
+- Automate end-to-end user workflows
+- Validate application functionality
+- Improve test coverage
+- Reduce manual testing effort
+- Generate execution reports automatically
+- Capture screenshots for failed test cases
+- Create reusable and maintainable automation scripts
 
 ---
 
@@ -60,7 +47,7 @@ The automation framework covers:
 | Python | Programming Language |
 | Selenium WebDriver | Browser Automation |
 | PyTest | Test Framework |
-| PyTest HTML | Test Reporting |
+| PyTest HTML | HTML Reporting |
 | Page Object Model (POM) | Design Pattern |
 | WebDriver Manager | Browser Driver Management |
 | Git | Version Control |
@@ -68,17 +55,31 @@ The automation framework covers:
 
 ---
 
-# Framework Design Pattern
+# Framework Features
 
-This project follows:
+✅ Page Object Model (POM)
 
-- Page Object Model (POM)
-- Data-Driven Testing
-- Keyword-Driven Testing Concepts
-- Explicit Wait Strategy
-- Reusable Utility Components
-- Modular Test Design
-- HTML Reporting
+✅ Explicit Waits
+
+✅ HTML Reporting
+
+✅ Screenshot Capture
+
+✅ Logging Utility
+
+✅ Reusable Components
+
+✅ Random Product Selection
+
+✅ Cart Validation
+
+✅ Checkout Validation
+
+✅ Reset App State Validation
+
+✅ Remove Item Support
+
+✅ Cross-Browser Extendable Structure
 
 ---
 
@@ -87,37 +88,41 @@ This project follows:
 ```text
 saucedemo-automation/
 │
-├── tests/
-│   ├── test_login.py
-│   ├── test_logout.py
-│   ├── test_cart_visibility.py
-│   ├── test_product_selection.py
-│   ├── test_add_to_cart.py
-│   ├── test_cart_validation.py
-│   ├── test_checkout.py
-│   ├── test_sorting.py
-│   └── test_reset_app_state.py
-│
 ├── pages/
+│   ├── __init__.py
+│   ├── base_page.py
 │   ├── login_page.py
 │   ├── products_page.py
 │   ├── cart_page.py
 │   ├── checkout_page.py
 │   └── menu_page.py
 │
+├── tests/
+│   ├── __init__.py
+│   ├── test_login.py
+│   ├── test_invalid_login.py
+│   ├── test_logout.py
+│   ├── test_cart_visibility.py
+│   ├── test_product_selection.py
+│   ├── test_add_to_cart.py
+│   ├── test_cart_validation.py
+│   ├── test_remove_from_cart.py
+│   ├── test_remove_all_items.py
+│   ├── test_checkout.py
+│   ├── test_sorting.py
+│   └── test_reset_app_state.py
+│
 ├── utils/
+│   ├── __init__.py
 │   ├── config_reader.py
-│   ├── random_products.py
 │   ├── logger.py
+│   ├── random_products.py
 │   └── screenshot.py
 │
-├── test_data/
-│   ├── valid_users.json
-│   └── invalid_users.json
-│
 ├── reports/
-│   ├── report.html
-│   └── screenshots/
+│   ├── logs/
+│   ├── screenshots/
+│   └── report.html
 │
 ├── conftest.py
 ├── pytest.ini
@@ -130,201 +135,236 @@ saucedemo-automation/
 
 # Test Scenarios
 
-## Test Case 1 – Login with Valid Users
+## TC01 - Valid Login
 
-### Scenario
-Login with various predefined users.
+**Description**
 
-### Description
-- Login with different predefined usernames.
-- Verify successful authentication.
-- Validate landing page.
+- Login using valid credentials
+- Verify successful login
 
-### Expected Result
-- User successfully accesses the application.
-- Products page is displayed.
+**Expected Result**
+
+- User navigates to Inventory Page
 
 ---
 
-## Test Case 2 – Login with Invalid Credentials
+## TC02 - Invalid Login
 
-### Scenario
-Validate login functionality using invalid credentials.
+**Description**
 
-### Description
-- Enter invalid username and password.
-- Attempt login.
+- Login using invalid credentials
+- Verify error handling
 
-### Expected Result
-- Error message should be displayed.
-- Access should be denied.
+**Expected Result**
 
----
-
-## Test Case 3 – Validate Logout Functionality
-
-### Scenario
-Verify logout functionality.
-
-### Description
-- Login successfully.
-- Open menu.
-- Click Logout.
-
-### Expected Result
-- User is redirected to the login page.
+- Login should fail
+- Error message should appear
 
 ---
 
-## Test Case 4 – Validate Cart Icon Visibility
+## TC03 - Logout Functionality
 
-### Scenario
-Verify the visibility of cart icon.
+**Description**
 
-### Description
-- Login to application.
-- Verify cart icon is displayed.
+- Login successfully
+- Logout from application
 
-### Expected Result
-- Cart icon should always be accessible after login.
+**Expected Result**
 
----
-
-## Test Case 5 – Random Product Selection and Data Extraction
-
-### Scenario
-Randomly select products and capture details.
-
-### Description
-- Randomly select 4 products from available products.
-- Retrieve product names.
-- Retrieve product prices.
-
-### Expected Result
-- Product details should be captured correctly.
+- User is redirected to login page
 
 ---
 
-## Test Case 6 – Add Products to Cart
+## TC04 - Cart Visibility
 
-### Scenario
-Add selected products to cart.
+**Description**
 
-### Description
-- Add four randomly selected products.
-- Validate cart count.
+- Login successfully
+- Verify shopping cart icon
 
-### Expected Result
-- Cart badge should display count = 4.
-- Products should be listed in the cart.
+**Expected Result**
+
+- Cart icon is visible
 
 ---
 
-## Test Case 7 – Validate Cart Details
+## TC05 - Product Selection
 
-### Scenario
-Verify cart contents.
+**Description**
 
-### Description
-- Navigate to cart page.
-- Compare product details with selected products.
+- Select four random products
+- Capture product details
 
-### Expected Result
-- Product names and prices should match the selected products.
+**Expected Result**
 
----
-
-## Test Case 8 – Complete Checkout Process
-
-### Scenario
-Validate checkout flow.
-
-### Description
-- Proceed to checkout.
-- Enter customer information.
-- Capture screenshot of order summary.
-- Finish checkout process.
-
-### Expected Result
-- Checkout completes successfully.
-- Confirmation message is displayed.
-- Order summary contains correct product information.
+- Four products are selected successfully
 
 ---
 
-## Test Case 9 – Validate Product Sorting
+## TC06 - Add Products to Cart
 
-### Scenario
-Verify sorting functionality.
+**Description**
 
-### Description
-Validate sorting options:
+- Add products to cart
+- Verify cart badge count
 
-- Name (A → Z)
-- Name (Z → A)
-- Price (Low → High)
-- Price (High → Low)
+**Expected Result**
 
-### Expected Result
-- Products should be displayed according to selected sorting criteria.
-- Order summary should reflect sorted behavior.
+- Cart count should display 4
 
 ---
 
-## Test Case 10 – Validate Reset App State
+## TC07 - Validate Cart Items
 
-### Scenario
-Verify "Reset App State" functionality.
+**Description**
 
-### Description
-- Add products to cart.
-- Navigate through application.
-- Open menu.
-- Click Reset App State.
+- Open cart
+- Compare selected products with cart products
 
-### Expected Result
-- Cart should be cleared.
-- Application returns to default state.
-- No products remain selected.
+**Expected Result**
+
+- Products should match
 
 ---
 
-# Test Data
+## TC08 - Remove Single Product
 
-## Valid Users
+**Description**
+
+- Remove one product from cart
+
+**Expected Result**
+
+- Cart count decreases by one
+
+---
+
+## TC09 - Remove All Products
+
+**Description**
+
+- Remove all cart products
+
+**Expected Result**
+
+- Cart becomes empty
+
+---
+
+## TC10 - Checkout Process
+
+**Description**
+
+- Add products
+- Complete checkout
+
+**Expected Result**
+
+- Order completes successfully
+
+---
+
+## TC11 - Product Sorting
+
+**Description**
+
+Validate:
+
+- Price Low to High
+- Price High to Low
+- Product Name A-Z
+- Product Name Z-A
+
+**Expected Result**
+
+- Products sorted correctly
+
+---
+
+## TC12 - Reset App State
+
+**Description**
+
+- Add products
+- Reset application state
+
+**Expected Result**
+
+- Cart badge disappears
+- Application returns to default state
+
+---
+
+# Utilities Implemented
+
+## BasePage
+
+Provides reusable methods:
+
+- click()
+- enter_text()
+- get_text()
+- get_element()
+- get_elements()
+- wait_for_visibility()
+- wait_for_clickable()
+- wait_for_text()
+- wait_for_url_contains()
+
+---
+
+## Logger Utility
+
+Used for:
+
+- Execution Tracking
+- Debugging
+- Failure Analysis
+
+Log Location:
 
 ```text
-standard_user
-locked_out_user
-problem_user
-performance_glitch_user
-error_user
-visual_user
+reports/logs/
 ```
 
-## Password
+---
+
+## Screenshot Utility
+
+Automatically captures screenshots during failures.
+
+Screenshot Location:
 
 ```text
-secret_sauce
+reports/screenshots/
 ```
+
+---
+
+## Random Product Utility
+
+Used to:
+
+- Randomly select products
+- Simulate real-user behavior
 
 ---
 
 # Installation
 
-## Clone Repository
+Clone the repository:
 
 ```bash
 git clone https://github.com/yourusername/saucedemo-automation.git
 ```
 
-## Navigate to Project Directory
+Navigate to project directory:
 
 ```bash
 cd saucedemo-automation
 ```
 
-## Install Dependencies
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
@@ -332,29 +372,7 @@ pip install -r requirements.txt
 
 ---
 
-# Execute Tests
-
-## Run Complete Test Suite
-
-```bash
-pytest -v
-```
-
-## Generate HTML Report
-
-```bash
-pytest --html=reports/report.html --self-contained-html
-```
-
-## Run Specific Test
-
-```bash
-pytest tests/test_checkout.py -v
-```
-
----
-
-# requirements.txt
+# Requirements
 
 ```text
 selenium
@@ -365,22 +383,43 @@ webdriver-manager
 
 ---
 
-# Reporting
+# Running Tests
 
-The framework automatically generates:
+Run entire suite:
 
-- HTML Execution Reports
-- Screenshots
-- Console Logs
-- Test Execution Summary
+```bash
+pytest -v
+```
 
-### Report Location
+Run specific test:
+
+```bash
+pytest tests/test_checkout.py -v
+```
+
+---
+
+# Generate HTML Report
+
+```bash
+pytest -v --html=reports/report.html --self-contained-html
+```
+
+---
+
+# Reports
+
+HTML report generated at:
 
 ```text
 reports/report.html
 ```
 
-### Screenshots Location
+---
+
+# Screenshots
+
+Failure screenshots generated at:
 
 ```text
 reports/screenshots/
@@ -388,114 +427,81 @@ reports/screenshots/
 
 ---
 
-# Best Practices Implemented
+# Logging
 
-✅ Page Object Model (POM)
+Execution logs generated at:
 
-✅ Explicit Waits
-
-✅ Data-Driven Testing
-
-✅ Reusable Functions
-
-✅ Error Handling
-
-✅ Random Product Selection
-
-✅ Screenshot Capture
-
-✅ HTML Reporting
-
-✅ Clean Coding Principles
-
-✅ Modular Framework Design
-
-✅ Git Version Control
+```text
+reports/logs/
+```
 
 ---
 
-# Expected Deliverables
+# Best Practices Implemented
 
-- Selenium Automation Framework
-- Automated Test Cases
-- Page Object Model Structure
-- Test Execution Reports
-- Screenshots
-- Logs
-- GitHub Repository
-- Complete Documentation
+- Page Object Model (POM)
+- Explicit Waits
+- Reusable Functions
+- Modular Design
+- Screenshot Capture
+- Logging
+- HTML Reporting
+- Maintainable Test Design
+- Clean Code Standards
 
 ---
 
 # Author
 
-This project was developed as part of the Automation Testing using Selenium Python program to demonstrate end-to-end web automation testing using Selenium WebDriver, PyTest, and the Page Object Model (POM) framework.
+## Developer Details
 
-## Author Details
+**Name:** YOUR FULL NAME
 
-**Name:** Lavanya PM
-
-**Course:** Automation Testing using Selenium Python
+**Course:** Automation Testing Using Selenium Python
 
 **Institution:** GUVI / HCL
 
-**Project:** Automated Testing of E-Commerce Web Application (SauceDemo)
+**Project:** SauceDemo E-Commerce Automation Framework
 
-**GitHub Repository:**  
-https://github.com/lavanyadevaa-ui/Project3-E-commerce-Web-App-Automation-Testing/
+**GitHub Repository:**
 
-**Email:**  
-lavanyadevaa@gmail.com
+https://github.com/yourusername/saucedemo-automation
 
-**LinkedIn:**  
-www.linkedin.com/in/lavanya-pm-975282309
+**Email:**
+
+yourmail@gmail.com
+
+**LinkedIn:**
+
+https://www.linkedin.com/in/yourprofile
 
 ---
 
-## About the Author
+# About the Project
 
-An aspiring Automation Test Engineer with hands-on experience in Selenium WebDriver, Python, PyTest, Page Object Model (POM), HTML Reporting, and Test Automation Framework Development.
-
-This project demonstrates practical implementation of:
-
-- Selenium WebDriver Automation
-- PyTest Framework
-- Page Object Model Design Pattern
-- End-to-End Test Scenarios
-- Automated Reporting
-- Framework Development Best Practices
-
-The framework is built to simulate real-world automation testing activities and follows industry-standard software testing practices.
+This project demonstrates practical implementation of Selenium WebDriver automation using Python, PyTest, and the Page Object Model framework. It covers end-to-end testing of a modern e-commerce application and showcases automation best practices used in real-world software testing projects.
 
 ---
 
 # Acknowledgements
 
-- Sauce Labs for providing the SauceDemo platform.
-- Selenium WebDriver Community.
-- PyTest Development Team.
-- Open Source Testing Community.
-- GUVI and HCL for project guidance and learning support.
+- Sauce Labs
+- Selenium WebDriver Community
+- PyTest Development Team
+- Open Source Testing Community
+- GUVI
+- HCL
 
 ---
 
 # License
 
-This project is created for educational, learning, portfolio, and demonstration purposes only.
+This project is intended for educational, learning, portfolio, and demonstration purposes.
 
 ---
 
 # Conclusion
 
-This project successfully automates the end-to-end functionality of the SauceDemo E-Commerce application using Selenium WebDriver, Python, PyTest, and the Page Object Model (POM) framework.
+This automation framework successfully validates the critical business workflows of the SauceDemo e-commerce application, including authentication, product management, cart validation, checkout processing, sorting functionality, and application state management.
 
-The automation suite validates:
-
-- User Authentication
-- Product Selection
-- Cart Operations
-- Checkout Processing
-- Product Sorting
-- Reset Application State
-
-The framework is scalable, maintainable, reusable, and suitable for regression testing in real-world web applications. By leveraging automation best practices, it ensures software quality, repeatability, faster execution, and reliable test coverage for critical business workflows.
+The framework is scalable, reusable, maintainable, and suitable for regression testing and automation learning purposes.
