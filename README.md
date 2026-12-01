@@ -455,7 +455,7 @@ reports/logs/
 
 ## Developer Details
 
-**Name:** YOUR FULL NAME
+**Name:** LAVANYA PM
 
 **Course:** Automation Testing Using Selenium Python
 
@@ -465,15 +465,16 @@ reports/logs/
 
 **GitHub Repository:**
 
-https://github.com/yourusername/saucedemo-automation
+https://github.com/lavanyadevaa-ui/Project3-E-commerce-Web-App-Automation-Testing
+
 
 **Email:**
 
-yourmail@gmail.com
+lavanyadevaa@gmail.com
 
 **LinkedIn:**
 
-https://www.linkedin.com/in/yourprofile
+www.linkedin.com/in/lavanya-pm-975282309
 
 ---
 
